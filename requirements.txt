@@ -5,3 +5,4 @@ fpdf
 tqdm
 vosk
 yt-dlp
+static-ffmpeg
