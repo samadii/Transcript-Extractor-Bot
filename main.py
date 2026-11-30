@@ -8,7 +8,7 @@ from yt_dlp import YoutubeDL
 from tqdm import tqdm
 from fpdf import FPDF
 import requests
-
+import static_ffmpeg
 
 BOT_TOKEN = os.environ.get("BOT_TOKEN")
 API_ID = os.environ.get("API_ID")
@@ -27,6 +27,8 @@ Bot = Client(
     api_hash = API_HASH
 )
 
+static_ffmpeg.add_paths()
+
 START_TXT = """
 Hi {},
 I am Transcript Extractor Bot.
@@ -39,7 +41,6 @@ START_BTN = InlineKeyboardMarkup(
         InlineKeyboardButton('Source Code', url='https://github.com/samadii/Transcript-Extractor-Bot'),
         ]]
     )
-
 
 @Bot.on_message(filters.command(["start"]))
 async def start(bot, update):
